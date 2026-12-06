@@ -15,6 +15,7 @@ index.html        the whole site: Chinese copy + English in data-en attributes
 assets/style.css  styles (light + dark, responsive)
 assets/site.js    language switch + mobile menu
 assets/licenses/  business licence + HK certificate of incorporation
+assets/logos/     product logos: TruthAI, Truth Consulting, Fun Live
 favicon.svg
 ```
 

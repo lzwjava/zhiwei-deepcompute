@@ -1,0 +1,52 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fun Live logo">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#0A3050" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0D1B2A" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="iris-l" cx="38%" cy="36%" r="60%">
+      <stop offset="0%" stop-color="#15E89C"/>
+      <stop offset="100%" stop-color="#0DBD7F"/>
+    </radialGradient>
+    <radialGradient id="iris-r" cx="38%" cy="36%" r="60%">
+      <stop offset="0%" stop-color="#15E89C"/>
+      <stop offset="100%" stop-color="#0DBD7F"/>
+    </radialGradient>
+    <linearGradient id="ring-l" x1="30" y1="30" x2="82" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2AADFF"/>
+      <stop offset="100%" stop-color="#0A84FF"/>
+    </linearGradient>
+    <linearGradient id="ring-r" x1="78" y1="30" x2="130" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00C2A8"/>
+      <stop offset="100%" stop-color="#0A9ECC"/>
+    </linearGradient>
+    <filter id="pupil-shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+    <linearGradient id="rim" x1="80" y1="0" x2="80" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="white" stop-opacity="1"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="160" height="160" rx="36" fill="url(#bg-glow)"/>
+
+  <!-- LEFT EYE -->
+  <circle cx="57" cy="80" r="37" fill="url(#ring-l)"/>
+  <circle cx="57" cy="80" r="28" fill="#DAEEFF" fill-opacity="0.92"/>
+  <circle cx="57" cy="80" r="18" fill="url(#iris-l)"/>
+  <circle cx="57" cy="80" r="8" fill="#0D1B2A" filter="url(#pupil-shadow)"/>
+  <circle cx="51" cy="74" r="3.5" fill="white" fill-opacity="0.9"/>
+  <circle cx="60" cy="73" r="1.5" fill="white" fill-opacity="0.5"/>
+
+  <!-- RIGHT EYE -->
+  <circle cx="103" cy="80" r="37" fill="url(#ring-r)"/>
+  <circle cx="103" cy="80" r="28" fill="#D6F5F0" fill-opacity="0.90"/>
+  <circle cx="103" cy="80" r="18" fill="url(#iris-r)"/>
+  <circle cx="103" cy="80" r="8" fill="#0D1B2A" filter="url(#pupil-shadow)"/>
+  <circle cx="97" cy="74" r="3.5" fill="white" fill-opacity="0.9"/>
+  <circle cx="106" cy="73" r="1.5" fill="white" fill-opacity="0.5"/>
+
+  <!-- Subtle top rim light on icon surface -->
+  <rect width="160" height="160" rx="36" fill="url(#rim)" fill-opacity="0.04"/>
+</svg>
