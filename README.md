@@ -32,10 +32,12 @@ python3 -m http.server 8000
 
 ## Deploy (Cloudflare Workers)
 
-`wrangler.jsonc` serves the site as static assets. Every push to `main`
-runs `.github/workflows/deploy.yml`, which copies the public files into `dist/`
-and deploys with Wrangler. The `prod` GitHub environment needs
-`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+`wrangler.jsonc` serves the site as static assets straight from the repo root;
+`.assetsignore` keeps git metadata, the README, config and build output out of
+the upload. There is no build step, so the Cloudflare dashboard build just runs
+`npx wrangler deploy`. Every push to `main` also runs
+`.github/workflows/deploy.yml`, which deploys with Wrangler. The `prod` GitHub
+environment needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Editing
 

@@ -1,4 +1,5 @@
-# Assembled in CI for the Cloudflare deploy - never commit it.
+# Local build output, if any - the site deploys straight from the repo root.
 dist/
 node_modules/
 .DS_Store
+.wrangler/

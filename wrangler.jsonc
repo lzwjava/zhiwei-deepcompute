@@ -6,10 +6,11 @@
   // No workers.dev subdomain - the site is served from its own domain via the
   // existing zone route (domain/* -> zhiwei-deepcompute).
   "workers_dev": false,
-  // Workers static assets do NOT support an "exclude" option (wrangler
-  // rejects it), so "dist/" is assembled in CI from only the public files
-  // (see .github/workflows/deploy.yml). Never deploy "dist/" itself.
+  // Serve the repo root directly so both the Cloudflare dashboard build and
+  // GitHub Actions can run `npx wrangler deploy` with no build step.
+  // .assetsignore keeps everything that is not part of the public site out
+  // of the upload (git metadata, README, config, dist, node_modules).
   "assets": {
-    "directory": "./dist"
+    "directory": "./"
   }
 }

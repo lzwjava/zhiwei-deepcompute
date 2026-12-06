@@ -39,7 +39,7 @@ jobs:
   deploy:
     name: Deploy to Cloudflare Workers
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Secrets are stored in the "prod" GitHub environment.
@@ -68,15 +68,7 @@ jobs:
           }
           echo "Cloudflare credentials OK."
 
-      - name: Assemble static assets into dist/
-        # Workers static assets have no "exclude" option, so deploy from a
-        # clean directory that contains only the public site files.
-        run: |
-          rm -rf dist
-          mkdir -p dist
-          cp index.html favicon.svg dist/
-          cp -R assets dist/
-
       - name: Deploy to Cloudflare Workers
-        # wrangler.jsonc: name zhiwei-deepcompute, assets ./dist.
+        # wrangler.jsonc: name zhiwei-deepcompute, assets ./ (repo root).
+        # .assetsignore excludes non-public files from the upload.
         run: npx --yes wrangler deploy

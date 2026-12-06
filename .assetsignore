@@ -1,0 +1,12 @@
+# Wrangler uploads everything in the assets directory (repo root).
+# Keep only the public site files.
+.git
+.github
+.gitignore
+.assetsignore
+.DS_Store
+dist
+node_modules
+README.md
+wrangler.jsonc
+.wrangler
