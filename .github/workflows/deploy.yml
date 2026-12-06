@@ -1,0 +1,82 @@
+name: Deploy to Cloudflare Workers
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, closed]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build (check static files)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify static site files exist
+        # This site has no build step - it is plain HTML/CSS/JS.
+        run: |
+          missing=0
+          for f in index.html favicon.svg assets/style.css assets/site.js \
+                   assets/licenses/guangzhou-business-license.jpg \
+                   assets/licenses/hongkong-certificate-of-incorporation.png; do
+            if [ -f "$f" ]; then
+              echo "found $f"
+            else
+              echo "::error::Missing required file: $f"
+              missing=1
+            fi
+          done
+          exit $missing
+
+  deploy:
+    name: Deploy to Cloudflare Workers
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Secrets are stored in the "prod" GitHub environment.
+    environment: prod
+    permissions:
+      contents: read
+      deployments: write
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify Cloudflare credentials
+        run: |
+          echo "Target account (CLOUDFLARE_ACCOUNT_ID): $CLOUDFLARE_ACCOUNT_ID"
+          HTTP_CODE=$(curl -s -o /tmp/cf_check.json -w '%{http_code}' \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/services?per_page=1" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+          echo "Workers API status: $HTTP_CODE"
+          cat /tmp/cf_check.json
+          python3 -c "import json,sys; d=json.load(open('/tmp/cf_check.json')); sys.exit(0 if d.get('success') else 1)" || {
+            echo "::error::CLOUDFLARE_API_TOKEN cannot access account $CLOUDFLARE_ACCOUNT_ID (HTTP $HTTP_CODE). Fix the CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN secrets in Settings > Secrets and variables."
+            exit 1
+          }
+          echo "Cloudflare credentials OK."
+
+      - name: Assemble static assets into dist/
+        # Workers static assets have no "exclude" option, so deploy from a
+        # clean directory that contains only the public site files.
+        run: |
+          rm -rf dist
+          mkdir -p dist
+          cp index.html favicon.svg dist/
+          cp -R assets dist/
+
+      - name: Deploy to Cloudflare Workers
+        # wrangler.jsonc: name zhiwei-deepcompute, assets ./dist.
+        run: npx --yes wrangler deploy

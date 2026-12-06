@@ -1,0 +1,4 @@
+# Assembled in CI for the Cloudflare deploy - never commit it.
+dist/
+node_modules/
+.DS_Store
