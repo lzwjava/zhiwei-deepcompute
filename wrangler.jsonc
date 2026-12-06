@@ -3,9 +3,16 @@
   "name": "zhiwei-deepcompute",
   "compatibility_date": "2026-10-24",
   // Static site only - no Worker script, just assets.
-  // No workers.dev subdomain - the site is served from its own domain via the
-  // existing zone route (domain/* -> zhiwei-deepcompute).
+  // Bind the site to its own hostname on every deploy. Without this the Worker
+  // is created but unreachable (workers_dev is off), and the hostname can keep
+  // serving whatever placeholder Worker it was previously attached to.
   "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "about.truthailabs.com",
+      "custom_domain": true
+    }
+  ],
   // Serve the repo root directly so both the Cloudflare dashboard build and
   // GitHub Actions can run `npx wrangler deploy` with no build step.
   // .assetsignore keeps everything that is not part of the public site out
